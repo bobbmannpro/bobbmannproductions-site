@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BobbMann Productions</title><meta name="description" content="Apps, tools and projects built by BobbMann.">
+<link rel="icon" href="icon.png"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a maker’s portfolio: proud, clean, product-like
+   IDEA: same BobbMann family as the hub; colored icon tiles you can tell apart at a glance
+   PICTURE: the BM logo, then a wall of colored app tiles
+   COLOUR and TYPE: charcoal, chrome, royal blue, crimson; Cormorant + Inter
+   LAYOUT: nav, hero, sections of cards, contact, footer back to the hub */
+:root{color-scheme:dark;--bg:#0b0c10;--panel:#14161c;--ink:#eef0f4;--mute:#a3a9b5;--blue:#2457e6;--blue2:#0f2a7a;--red:#c8162b;--red2:#5c0812;--silver:#cfd4dc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+nav .brand{display:flex;gap:10px;align-items:center;font-weight:700;text-decoration:none;letter-spacing:.01em}
+nav .brand img{width:34px;height:34px;border-radius:50%}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;color:var(--mute);font-weight:500}
+nav ul a:hover,nav ul a:focus-visible{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(28px,6vw,80px) 0 clamp(40px,6vw,90px)}
+.logo{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
+.logo::before{content:"";position:absolute;inset:-8%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 20%,rgba(36,87,230,.55) 30%,transparent 42% 70%,rgba(200,22,43,.5) 80%,transparent 92%);filter:blur(38px);animation:spin 14s linear infinite}
+.logo img{position:relative;width:100%;height:100%;border-radius:50%;display:block;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.logo::before{animation:none}}
+h1{font:700 clamp(48px,8vw,96px)/1 "Cormorant Garamond",Georgia,serif;margin:0 0 14px;letter-spacing:-.01em}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--silver);max-width:34ch;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid #2a2e38}
+.btn.main{background:linear-gradient(90deg,var(--blue),var(--red));border:0}
+.btn:focus-visible,.door:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h2{font:700 clamp(32px,4vw,46px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 10px}
+.sub{color:var(--mute);margin:0 0 28px;max-width:60ch}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-bottom:clamp(48px,7vw,96px)}
+.door{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:360px;padding:26px;border-radius:22px;text-decoration:none;overflow:hidden;transition:transform .25s ease}
+.door:hover{transform:translateY(-4px)}
+.door svg{position:absolute;top:22px;right:22px;width:120px;height:120px;opacity:.95}
+.door h3{font:700 32px/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 6px}
+.door p{margin:0 0 14px;color:rgba(255,255,255,.82);font-size:15px}
+.door .url{font-weight:600;font-size:14px;opacity:.9}
+.prod{background:radial-gradient(120% 90% at 85% 10%,#e0283f 0,var(--red) 30%,var(--red2) 100%)}
+.fit{background:radial-gradient(120% 90% at 85% 10%,#f4f6fa 0,#9aa1ad 38%,#2b2f37 100%);color:#0b0c10}
+.fit p{color:rgba(11,12,16,.8)}
+.swim{background:radial-gradient(120% 90% at 85% 10%,#4a7bff 0,var(--blue) 30%,var(--blue2) 100%)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);padding:clamp(40px,6vw,80px) 0;border-top:1px solid #1f222a}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}
+.fact{background:var(--panel);border-radius:16px;padding:18px}
+.fact b{display:block;font:700 30px/1 "Cormorant Garamond",Georgia,serif;margin-bottom:6px}
+.fact span{color:var(--mute);font-size:14px}
+.contact{padding:clamp(40px,6vw,80px) 0;border-top:1px solid #1f222a;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.contact p{margin:4px 0;color:var(--silver)}
+footer{padding:26px 0 40px;color:var(--mute);font-size:13px;border-top:1px solid #1f222a}
+@media(max-width:860px){.doors{grid-template-columns:1fr}.door{min-height:240px}.about{grid-template-columns:1fr}}
+@media(max-width:640px){.hero{grid-template-columns:1fr;text-align:center}.lede{margin-inline:auto}.cta{justify-content:center}.logo{max-width:320px;order:-1}nav ul{display:none}}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;padding-bottom:clamp(40px,6vw,80px)}
+.card{background:var(--panel);border:1px solid #1f222a;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.tile{width:64px;height:64px;border-radius:16px;flex:none;display:grid;place-items:center}
+.tile svg{width:46px;height:46px}
+.chip{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.live{background:#10361f;color:#5ee08f}.dev{background:#3a2a08;color:#f4c35a}.show{background:#1c2238;color:#9db6ff}
+.card h3{font:700 26px/1.1 "Cormorant Garamond",Georgia,serif;margin:4px 0 0}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.card a.go{margin-top:auto;font-weight:600;text-decoration:none;color:var(--ink);padding-top:6px}
+.card a.go:hover{text-decoration:underline}
+.sec{padding-top:clamp(24px,4vw,48px)}
+.hero .badge{display:grid;place-items:center}
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(32px,5vw,64px) 0;border-top:1px solid #1f222a}
+.feature ul{margin:0;padding-left:20px;color:var(--silver)}.feature li{margin:6px 0}
+.bigtile{width:100%;max-width:340px;aspect-ratio:1;border-radius:40px;justify-self:center;display:grid;place-items:center;background:radial-gradient(120% 90% at 80% 10%,#e0283f,#c8162b 35%,#5c0812)}.bigtile svg{width:62%;height:62%}
+.info{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+@media(max-width:760px){.feature{grid-template-columns:1fr}}
+</style></head>
+<body><div class="wrap">
+<nav><a class="brand" href="https://bobbmann.com"><img src="logo.jpg" alt="">BobbMann</a><ul><li><a href="#apps">Apps</a></li><li><a href="#contact">Contact</a></li><li><a href="https://bobbmann.com">Hub</a></li></ul></nav>
+<header class="hero"><div><h1>BobbMann Productions</h1><p class="lede">Apps, tools and projects I’ve built for coaches, athletes, surfers and kids.</p><div class="cta"><a class="btn main" href="#apps">See the apps</a><a class="btn" href="#contact">Work with me</a></div></div><div class="logo"><img src="logo.jpg" alt="BobbMann BM logo"></div></header><section class="sec" id="apps"><h2>The work</h2><p class="sub">Tap anything marked Live to try it. Showcase pieces are private builds I can demo.</p><div class="grid"><article class="card"><div class="top"><div class="tile" style="background:#c8162b"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M10 52 H28 L34 38 L44 70 L52 28 L58 52 H86" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="chip dev">In the works</span></div><h3>Zoned In</h3><p>A training app for coaches and athletes: build workouts by voice, run them from the watch, and stay zoned in with daily streaks.</p><a class="go" href="https://bobbmannfitness.com">See it on BobbMann Fitness →</a></article><article class="card"><div class="top"><div class="tile" style="background:#2457e6"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="54" r="26" fill="none" stroke="#fff" stroke-width="6"/><path d="M48 54 V38 M40 18 H56 M48 18 V28" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg></div><span class="chip live">Live</span></div><h3>Meet-a-thon</h3><p>Swim meet timing from your phones. Timers tap, results land in one place.</p><a class="go" href="https://bobbmannpro.github.io/meet-a-thon/">Open →</a></article><article class="card"><div class="top"><div class="tile" style="background:#d9661a"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M22 78 V20 M22 22 H62 L54 34 L62 46 H22" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 78 V52 M60 54 H80" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg></div><span class="chip live">Live</span></div><h3>Triathlon Timer</h3><p>Race timing with pre-loaded athletes and swim, bike and run splits.</p><a class="go" href="https://bobbmannpro.github.io/triathlon-timer/">Open →</a></article><article class="card"><div class="top"><div class="tile" style="background:#0f8a8a"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 82 C30 60 24 50 24 40 a24 24 0 0 1 48 0 c0 10 -6 20 -24 42Z" fill="none" stroke="#fff" stroke-width="6"/><circle cx="48" cy="40" r="8" fill="#fff"/></svg></div><span class="chip live">Live</span></div><h3>Timeathon GPS</h3><p>GPS watch tracking demo: athletes’ own devices detect race splits automatically.</p><a class="go" href="https://bobbmannpro.github.io/timeathon-gps-demo/">Open →</a></article><article class="card"><div class="top"><div class="tile" style="background:#2457e6"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M26 30 H74 M26 48 H74 M26 66 H58" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></div><span class="chip live">Live</span></div><h3>Swim Generator</h3><p>Swim workout generator built around each swimmer’s profile.</p><a class="go" href="https://bobbmannpro.github.io/swim-generator/">Open →</a></article><article class="card"><div class="top"><div class="tile" style="background:#6b3fd1"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="54" r="26" fill="none" stroke="#fff" stroke-width="6"/><path d="M48 54 V38 M40 18 H56 M48 18 V28" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg></div><span class="chip live">Live</span></div><h3>CoachSplit</h3><p>Coaching app for splits and session tracking.</p><a class="go" href="https://coachsplit.live">Open coachsplit.live →</a></article><article class="card"><div class="top"><div class="tile" style="background:#c8162b"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 18 V50 M48 46 C40 40 34 36 28 36 C20 36 16 50 16 64 C16 76 24 80 32 78 C42 76 46 66 46 56 M48 46 C56 40 62 36 68 36 C76 36 80 50 80 64 C80 76 72 80 64 78 C54 76 50 66 50 56" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></div><span class="chip show">Showcase</span></div><h3>VO2 Lab</h3><p>A testing program for VO2 max and lactate testing that turns raw test data into clean client reports.</p><a class="go" href="https://bobbmannfitness.com/#vo2">Read about it →</a></article><article class="card"><div class="top"><div class="tile" style="background:#0f8a8a"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M10 42 q10 -12 20 0 t19 0 t19 0 t19 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M10 62 q10 -12 20 0 t19 0 t19 0 t19 0" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="6" stroke-linecap="round"/></svg></div><span class="chip dev">In the works</span></div><h3>WatchMeSurf</h3><p>A self-running surf clip store: a camera at the wave, an engine that cuts every run and tracks each surfer, and a gallery to find and buy your runs.</p></article><article class="card"><div class="top"><div class="tile" style="background:#59606c"><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="14" y="22" width="68" height="52" rx="8" fill="none" stroke="#fff" stroke-width="6"/><path d="M40 36 L60 48 L40 60Z" fill="#fff"/></svg></div><span class="chip show">Showcase</span></div><h3>SurfSort</h3><p>The engine behind WatchMeSurf. Cuts hours of 360 footage into vertical follow-cam clips of each surfer, with no AI involved.</p></article><article class="card"><div class="top"><div class="tile" style="background:#178a4a"><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="30" y="14" width="36" height="68" rx="8" fill="none" stroke="#fff" stroke-width="6"/><rect x="38" y="26" width="8" height="8" rx="2" fill="#fff"/><rect x="50" y="26" width="8" height="8" rx="2" fill="#fff"/><rect x="38" y="40" width="8" height="8" rx="2" fill="#fff"/><rect x="50" y="40" width="8" height="8" rx="2" fill="#fff"/></svg></div><span class="chip show">Showcase</span></div><h3>BobbMann Home</h3><p>A custom Android home screen for the Galaxy S25 Ultra, with thumb-zone folders built for one-handed use.</p></article><article class="card"><div class="top"><div class="tile" style="background:#59606c"><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="30" y="26" width="36" height="44" rx="10" fill="none" stroke="#fff" stroke-width="6"/><path d="M36 26 L40 10 H56 L60 26 M36 70 L40 86 H56 L60 70" fill="none" stroke="#fff" stroke-width="5"/><path d="M48 38 V48 L55 52" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></div><span class="chip dev">In the works</span></div><h3>Garmin watch apps</h3><p>Swim Sync (pace clocks synced to the watch), Wrist DJ (music control) and a surf tracker, coming together as one watch hub.</p></article><article class="card"><div class="top"><div class="tile" style="background:#6b3fd1"><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="12" y="32" width="72" height="34" rx="12" fill="none" stroke="#fff" stroke-width="6"/><circle cx="34" cy="49" r="7" fill="#fff"/><circle cx="62" cy="49" r="7" fill="#fff"/></svg></div><span class="chip live">Live</span></div><h3>Kai’s Surf Shack</h3><p>A mixed-reality escape room test for Meta Quest 3. Open it in the headset browser.</p><a class="go" href="https://bobbmannpro.github.io/portal/">Open →</a></article><article class="card"><div class="top"><div class="tile" style="background:#d9661a"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M44 16 a8 8 0 1 1 0.1 0Z" fill="#fff"/><path d="M30 44 L44 32 L58 40 L66 58 M44 32 L40 58 L30 82 M40 58 L56 66 L60 84" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="chip show">Showcase</span></div><h3>Nike-me generator</h3><p>Turns a football photo into a clean logo-style silhouette with the player’s jersey name and number.</p></article><article class="card"><div class="top"><div class="tile" style="background:#178a4a"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 26 C38 18 22 18 14 22 V74 C22 70 38 70 48 78 C58 70 74 70 82 74 V22 C74 18 58 18 48 26Z M48 26 V78" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg></div><span class="chip live">Live</span></div><h3>Max &amp; the Crew</h3><p>Crayon Rocket Studios kids’ books and coloring books, including Moto Max, published on Amazon under the pen name BobbMann.</p></article></div></section>
+<section class="contact" id="contact"><div><h2>Have an idea to build?</h2>
+<p>Email: <a href="mailto:bobby@bobbmann.com">bobby@bobbmann.com</a></p>
+<p>Instagram: <a href="https://instagram.com/bobbmannfitness">@bobbmannfitness</a></p></div>
+<a class="btn main" href="mailto:bobby@bobbmann.com">Email Bobby</a></section>
+<footer>© 2026 Bobbmann Productions LLC · <a href="https://bobbmann.com">bobbmann.com</a> · <a href="https://bobbmannproductions.com">Productions</a> · <a href="https://bobbmannfitness.com">Fitness</a> · <a href="https://bobbmannswim.com">Swim</a></footer>
+</div></body></html>
