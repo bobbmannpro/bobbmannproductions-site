@@ -1,88 +1,143 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BobbMann Productions</title><meta name="description" content="Apps, tools and projects built by BobbMann.">
-<link rel="icon" href="icon.png"><link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BobbMann Productions</title><meta name="description" content="Every app, watch tool and book made by BobbMann.">
+<link rel="icon" href="icon.png">
 <style>
-/* VOICE: a maker’s portfolio: proud, clean, product-like
-   IDEA: same BobbMann family as the hub; colored icon tiles you can tell apart at a glance
-   PICTURE: the BM logo, then a wall of colored app tiles
-   COLOUR and TYPE: charcoal, chrome, royal blue, crimson; Cormorant + Inter
-   LAYOUT: nav, hero, sections of cards, contact, footer back to the hub */
-:root{color-scheme:dark;--bg:#0b0c10;--panel:#14161c;--ink:#eef0f4;--mute:#a3a9b5;--blue:#2457e6;--blue2:#0f2a7a;--red:#c8162b;--red2:#5c0812;--silver:#cfd4dc}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
-nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
-nav .brand{display:flex;gap:10px;align-items:center;font-weight:700;text-decoration:none;letter-spacing:.01em}
-nav .brand img{width:34px;height:34px;border-radius:50%}
-nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
-nav ul a{text-decoration:none;color:var(--mute);font-weight:500}
-nav ul a:hover,nav ul a:focus-visible{color:var(--ink)}
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(28px,6vw,80px) 0 clamp(40px,6vw,90px)}
-.logo{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
-.logo::before{content:"";position:absolute;inset:-8%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 20%,rgba(36,87,230,.55) 30%,transparent 42% 70%,rgba(200,22,43,.5) 80%,transparent 92%);filter:blur(38px);animation:spin 14s linear infinite}
-.logo img{position:relative;width:100%;height:100%;border-radius:50%;display:block;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.logo::before{animation:none}}
-h1{font:700 clamp(48px,8vw,96px)/1 "Cormorant Garamond",Georgia,serif;margin:0 0 14px;letter-spacing:-.01em}
-.lede{font-size:clamp(17px,1.6vw,20px);color:var(--silver);max-width:34ch;margin:0 0 28px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid #2a2e38}
-.btn.main{background:linear-gradient(90deg,var(--blue),var(--red));border:0}
-.btn:focus-visible,.door:focus-visible{outline:3px solid #fff;outline-offset:3px}
-h2{font:700 clamp(32px,4vw,46px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 10px}
-.sub{color:var(--mute);margin:0 0 28px;max-width:60ch}
-.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-bottom:clamp(48px,7vw,96px)}
-.door{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:360px;padding:26px;border-radius:22px;text-decoration:none;overflow:hidden;transition:transform .25s ease}
-.door:hover{transform:translateY(-4px)}
-.door svg{position:absolute;top:22px;right:22px;width:120px;height:120px;opacity:.95}
-.door h3{font:700 32px/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 6px}
-.door p{margin:0 0 14px;color:rgba(255,255,255,.82);font-size:15px}
-.door .url{font-weight:600;font-size:14px;opacity:.9}
-.prod{background:radial-gradient(120% 90% at 85% 10%,#e0283f 0,var(--red) 30%,var(--red2) 100%)}
-.fit{background:radial-gradient(120% 90% at 85% 10%,#aeb5c1 0,#59606c 38%,#23262e 100%);color:#fff}
-.fit p{color:rgba(255,255,255,.85)}
-.swim{background:radial-gradient(120% 90% at 85% 10%,#4a7bff 0,var(--blue) 30%,var(--blue2) 100%)}
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);padding:clamp(40px,6vw,80px) 0;border-top:1px solid #1f222a}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}
-.fact{background:var(--panel);border-radius:16px;padding:18px}
-.fact b{display:block;font:700 30px/1 "Cormorant Garamond",Georgia,serif;margin-bottom:6px}
-.fact span{color:var(--mute);font-size:14px}
-.contact{padding:clamp(40px,6vw,80px) 0;border-top:1px solid #1f222a;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
-.contact p{margin:4px 0;color:var(--silver)}
-footer{padding:26px 0 40px;color:var(--mute);font-size:13px;border-top:1px solid #1f222a}
-@media(max-width:860px){.doors{grid-template-columns:1fr}.door{min-height:240px}.about{grid-template-columns:1fr}}
-@media(max-width:640px){.hero{grid-template-columns:1fr;text-align:center}.lede{margin-inline:auto}.cta{justify-content:center}.logo{max-width:320px;order:-1}nav{flex-wrap:wrap;gap:0}nav ul{width:100%;gap:0 22px}.door svg{width:78px;height:78px}.fact b{font-size:24px}nav ul a{display:inline-flex;align-items:center;min-height:44px}h1{font-size:clamp(40px,13vw,56px)}}
+html{scroll-behavior:smooth}body{margin:0}
+@font-face{font-family:Arch;src:url(fonts/archivo.woff2);font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Int;src:url(fonts/inter.woff2);font-weight:100 900}
+.site,.site *{box-sizing:border-box}
+.site{line-height:1.45;font-size:17px}
+.site [hidden]{display:none!important}
+.site h1,.site h2,.site h3,.site p,.site dl,.site dd{margin:0}
+.site a{color:inherit;text-decoration:none}
+.site a:focus-visible{outline:3px solid #f0b323;outline-offset:3px}
+.site img{display:block;max-width:100%}
+.site .g{display:block;width:44px;height:44px}.site .g svg{display:block;width:100%;height:100%}
+.site nav{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1160px;margin:0 auto;padding:18px 28px}
+.site .brand{white-space:nowrap;display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px}.site .brand img{width:44px;height:44px}
+.site .links{display:flex;gap:24px;font-weight:600;font-size:16px}
+.site .sec,.site .con,.site .hero{max-width:1160px;margin:0 auto;padding:44px 28px}
+.site .btn{display:inline-block;font-weight:700;padding:14px 24px;margin:0 10px 10px 0}
+.site footer{max-width:1160px;margin:0 auto;padding:26px 28px 40px;font-size:14px;opacity:.75}
+.site .hero{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
+.site .hv{display:flex;justify-content:center}
+.site .face{border-radius:50%}
+.site .offers{display:grid;gap:18px}
+.site .bibs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.site .bib{background:#fff;color:#14161c;border-radius:10px;padding:0 0 16px;text-align:center;overflow:hidden;border:1px solid #d5d8de}
+.site .bib .bt{background:var(--c);color:#fff;font-weight:700;font-size:16px;padding:10px}
+.site .bib:last-child .bt{color:#14161c}
+.site .bib b{display:block;line-height:1;padding:22px 6px 8px}.site .bib span{font-weight:600;font-size:17px;color:#464b57}
+.site .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+.site .facts dt{font-weight:700;font-size:20px}.site .facts dd{opacity:.8}
+.site .about{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center}
+.site .about .face{width:200px;height:200px}.site .about p{font-size:19px;max-width:62ch}
+.site .doors{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.site .door{display:block;padding:24px;color:#fff}.site .door b{display:block;font-size:26px;margin-top:14px}.site .door span{display:block}
+.site .d-fitness{background:#b3152a}.site .d-swim{background:#0a4fd0}.site .d-productions{background:#2a2f3c}
+.site .lake{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.site .lake b{display:block;font-size:19px}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;padding-bottom:clamp(40px,6vw,80px)}
-.card{background:var(--panel);border:1px solid #1f222a;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.tile{width:64px;height:64px;border-radius:16px;flex:none;display:grid;place-items:center}
-.card img.tile{object-fit:cover;background:#fff}
-.tile svg{width:46px;height:46px}
-.chip{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
-.live{background:#10361f;color:#5ee08f}.dev{background:#3a2a08;color:#f4c35a}.show{background:#1c2238;color:#9db6ff}
-.card h3{font:700 26px/1.1 "Cormorant Garamond",Georgia,serif;margin:4px 0 0}
-.card p{margin:0;color:var(--mute);font-size:15px}
-.card a.go{margin-top:auto;font-weight:600;text-decoration:none;color:var(--ink);padding-top:6px}
-.card a.go:hover{text-decoration:underline}
-.sec{padding-top:clamp(24px,4vw,48px)}
-.hero .badge{display:grid;place-items:center}
-.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(32px,5vw,64px) 0;border-top:1px solid #1f222a}
-.feature ul{margin:0;padding-left:20px;color:var(--silver)}.feature li{margin:6px 0}
-.bigtile{width:100%;max-width:340px;aspect-ratio:1;border-radius:40px;justify-self:center;display:grid;place-items:center;background:radial-gradient(120% 90% at 80% 10%,#e0283f,#c8162b 35%,#5c0812)}.bigtile svg{width:62%;height:62%}
-.info{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-@media(max-width:760px){.feature{grid-template-columns:1fr}}
-</style></head>
-<body><div class="wrap">
-<nav><a class="brand" href="https://bobbmann.com"><img src="logo.jpg" alt="">BobbMann</a><ul><li><a href="#apps">Apps</a></li><li><a href="#contact">Contact</a></li><li><a href="https://bobbmann.com">Hub</a></li></ul></nav>
-<header class="hero"><div><h1>BobbMann Productions</h1><p class="lede">Apps, tools and projects I’ve built for coaches, athletes, surfers and kids.</p><div class="cta"><a class="btn main" href="#apps">See the apps</a><a class="btn" href="#contact">Work with me</a></div></div><div class="logo"><img src="logo.jpg" alt="BobbMann BM logo"></div></header><section class="sec" id="apps"><h2>The work</h2><p class="sub">Tap anything marked Live to try it. Showcase pieces are private builds I can demo.</p><div class="grid"><article class="card"><div class="top"><img class="tile" src="icons/zonedin.png" alt="Zoned In icon"><span class="chip live">Live</span></div><h3>Zoned In</h3><p>A training app for coaches and athletes: build workouts by voice, run them from the watch, and stay zoned in with daily streaks.</p><a class="go" href="https://zonedin.app">Open zonedin.app →</a></article><article class="card"><div class="top"><img class="tile" src="icons/swimmeet.png" alt="Swim Meet Studio icon"><span class="chip live">Live</span></div><h3>Swim Meet Studio</h3><p>Run a swim meet from the phones on the pool deck: heats, lane timers, live results and ribbon labels.</p><a class="go" href="https://swimmeet.studio">Open swimmeet.studio →</a></article><article class="card"><div class="top"><img class="tile" src="icons/timeathon.png" alt="Timeathon icon"><span class="chip live">Live</span></div><h3>Timeathon</h3><p>Time a kids’ triathlon from your phone with one tap per split, while families watch live results.</p><a class="go" href="https://timeathon.com">Open timeathon.com →</a></article><article class="card"><div class="top"><img class="tile" src="icons/timeathon.png" alt="Timeathon GPS icon"><span class="chip live">Live</span></div><h3>Timeathon GPS</h3><p>GPS watch tracking demo: athletes’ own devices detect race splits automatically.</p><a class="go" href="https://bobbmannpro.github.io/timeathon-gps-demo/">Open →</a></article><article class="card"><div class="top"><div class="tile" style="background:#2457e6"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M26 30 H74 M26 48 H74 M26 66 H58" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></div><span class="chip dev">In the works</span></div><h3>Swim Generator</h3><p>Swim workout generator built around each swimmer’s profile.</p></article><article class="card"><div class="top"><img class="tile" src="icons/coachsplit.png" alt="CoachSplit icon"><span class="chip live">Live</span></div><h3>CoachSplit</h3><p>Video coaching for swim, bike fit, running and FMS: before and after, side by side, with drills.</p><a class="go" href="https://coachsplit.live">Open coachsplit.live →</a></article><article class="card"><div class="top"><div class="tile" style="background:#c8162b"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 18 V50 M48 46 C40 40 34 36 28 36 C20 36 16 50 16 64 C16 76 24 80 32 78 C42 76 46 66 46 56 M48 46 C56 40 62 36 68 36 C76 36 80 50 80 64 C80 76 72 80 64 78 C54 76 50 66 50 56" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></div><span class="chip show">Showcase</span></div><h3>VO2 Lab</h3><p>A testing program for VO2 max and lactate testing that turns raw test data into clean client reports.</p><a class="go" href="https://bobbmannfitness.com/#vo2">Read about it →</a></article><article class="card"><div class="top"><img class="tile" src="icons/watchmesurf.png" alt="WatchMeSurf icon"><span class="chip dev">In the works</span></div><h3>WatchMeSurf</h3><p>A self-running surf clip store: a camera at the wave, an engine that cuts every run and tracks each surfer, and a gallery to find and buy your runs.</p></article><article class="card"><div class="top"><div class="tile" style="background:#59606c"><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="14" y="22" width="68" height="52" rx="8" fill="none" stroke="#fff" stroke-width="6"/><path d="M40 36 L60 48 L40 60Z" fill="#fff"/></svg></div><span class="chip show">Showcase</span></div><h3>SurfSort</h3><p>The engine behind WatchMeSurf. Cuts hours of 360 footage into vertical follow-cam clips of each surfer, with no AI involved.</p></article><article class="card"><div class="top"><div class="tile" style="background:#178a4a"><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="30" y="14" width="36" height="68" rx="8" fill="none" stroke="#fff" stroke-width="6"/><rect x="38" y="26" width="8" height="8" rx="2" fill="#fff"/><rect x="50" y="26" width="8" height="8" rx="2" fill="#fff"/><rect x="38" y="40" width="8" height="8" rx="2" fill="#fff"/><rect x="50" y="40" width="8" height="8" rx="2" fill="#fff"/></svg></div><span class="chip show">Showcase</span></div><h3>BobbMann Home</h3><p>A custom Android home screen for the Galaxy S25 Ultra, with thumb-zone folders built for one-handed use.</p></article><article class="card"><div class="top"><div class="tile" style="background:#59606c"><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="30" y="26" width="36" height="44" rx="10" fill="none" stroke="#fff" stroke-width="6"/><path d="M36 26 L40 10 H56 L60 26 M36 70 L40 86 H56 L60 70" fill="none" stroke="#fff" stroke-width="5"/><path d="M48 38 V48 L55 52" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></div><span class="chip dev">In the works</span></div><h3>Garmin watch apps</h3><p>Swim Sync (pace clocks synced to the watch), Wrist DJ (music control) and a surf tracker, coming together as one watch hub.</p></article><article class="card"><div class="top"><div class="tile" style="background:#6b3fd1"><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="12" y="32" width="72" height="34" rx="12" fill="none" stroke="#fff" stroke-width="6"/><circle cx="34" cy="49" r="7" fill="#fff"/><circle cx="62" cy="49" r="7" fill="#fff"/></svg></div><span class="chip live">Live</span></div><h3>Kai’s Surf Shack</h3><p>A mixed-reality escape room test for Meta Quest 3. Open it in the headset browser.</p><a class="go" href="https://bobbmannpro.github.io/portal/">Open →</a></article><article class="card"><div class="top"><div class="tile" style="background:#d9661a"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M44 16 a8 8 0 1 1 0.1 0Z" fill="#fff"/><path d="M30 44 L44 32 L58 40 L66 58 M44 32 L40 58 L30 82 M40 58 L56 66 L60 84" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="chip show">Showcase</span></div><h3>Nike-me generator</h3><p>Turns a football photo into a clean logo-style silhouette with the player’s jersey name and number.</p></article><article class="card"><div class="top"><div class="tile" style="background:#178a4a"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 26 C38 18 22 18 14 22 V74 C22 70 38 70 48 78 C58 70 74 70 82 74 V22 C74 18 58 18 48 26Z M48 26 V78" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg></div><span class="chip live">Live</span></div><h3>Max &amp; the Crew</h3><p>Crayon Rocket Studios kids’ books and coloring books, including Moto Max, published on Amazon under the pen name BobbMann.</p></article></div></section>
-<section class="contact" id="contact"><div><h2>Have an idea to build?</h2>
-<p>Email: <a href="mailto:bobby@bobbmann.com">bobby@bobbmann.com</a></p>
-<p>Instagram: <a href="https://instagram.com/bobbmannfitness">@bobbmannfitness</a></p></div>
-<a class="btn main" href="mailto:bobby@bobbmann.com">Email Bobby</a></section>
-<footer>© 2026 Bobbmann Productions LLC · <a href="https://bobbmann.com">bobbmann.com</a> · <a href="https://bobbmannproductions.com">Productions</a> · <a href="https://bobbmannfitness.com">Fitness</a> · <a href="https://bobbmannswim.com">Swim</a> · <a href="apps/">App privacy &amp; terms</a></footer>
-</div></body></html>
+/* look 2: color posters */
+.l2{background:#fff;color:#12141a;font-family:Arch,Archivo,sans-serif}
+.l2 h1,.l2 h2,.l2 .post h3,.l2 .bib b{font-stretch:118%;font-weight:850}
+.l2 .hero{max-width:none;padding:56px max(28px,calc((100% - 1104px)/2));background:#0b0d14;color:#fff}
+.l2.s-fitness .hero{background:#c8162b}.l2.s-swim .hero{background:#0a4fd0}
+.l2 h1{font-size:72px;line-height:.98;letter-spacing:-2px}
+.l2 .hero p{font-size:21px;margin:20px 0 28px;max-width:36ch}
+.l2 h2{font-size:42px;letter-spacing:-1px;margin-bottom:24px;line-height:1.05}
+.l2 .ring{width:380px;height:380px}.l2 .hv .face{width:360px;height:360px;border:12px solid #fff}
+.l2 .btn{background:#fff;color:#12141a;border-radius:4px}
+.l2 .btn.two{background:none;border:2px solid #fff;color:#fff;padding:12px 22px}
+.l2 .posts{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.l2 .post{grid-column:span 2;height:560px;overflow:hidden;border-radius:6px;display:flex;flex-direction:column;justify-content:space-between}
+.l2 .post .tx{padding:26px 26px 0}
+.l2 .post:nth-child(1),.l2 .post:nth-child(2){grid-column:span 3}
+.l2 .minis{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
+.l2 .n3 .post,.l2 .n3 .post:nth-child(1),.l2 .n3 .post:nth-child(2){grid-column:span 2}
+.l2 .n6 .post:nth-child(6){grid-column:span 6;height:340px;display:grid;grid-template-columns:1fr 1.4fr}.l2 .n6 .p-max .shot{height:340px;margin:0}.l2 .n6 .p-max .shot img{height:340px}
+.l2 .minis.m3{grid-template-columns:repeat(3,1fr)}
+.l2 .post .ic,.l2 .mini .ic,.l1 .widget .ic{border:2px solid rgba(255,255,255,.4)}
+.l2 .post .ic{width:76px;height:76px;border-radius:18px;margin-bottom:16px}
+.l2 .post h3{font-size:31px;line-height:1.03;letter-spacing:-.6px;margin-bottom:8px}
+.l2 .post p{font-size:17px;max-width:32ch;margin-bottom:12px}
+.l2 .go{font-weight:700;border-bottom:3px solid currentColor;display:inline-block}.l2 .go.off{border:0;opacity:.85}
+.l2 .shot{height:290px;overflow:hidden;margin:18px auto 0;width:270px;border:9px solid #101218;border-bottom:0;border-radius:30px 30px 0 0;background:#101218}
+.l2 .shot img{width:100%}
+.l2 .sh-coachsplit{height:262px}
+.l2 .sh-max{width:100%;border:0;border-radius:0;height:270px}.l2 .sh-max img{height:270px;object-fit:cover}
+.l2 .sh-watchmesurf{width:100%;border:0;border-radius:0;background:none;height:270px}.l2 .sh-watchmesurf img{height:270px;object-fit:cover}
+.l2 .sh-home{background:none;border:0;border-radius:0;height:280px}.l2 .sh-home img{height:280px;width:auto;margin:0 auto}
+.l2 .sh-watch{border-radius:50%;height:264px;width:264px;border:12px solid #cfd6e4;margin-bottom:28px}
+.l2 .mini{display:flex;gap:18px;align-items:center;padding:20px;border-radius:6px}
+.l2 .mini .ic{width:84px;height:84px;border-radius:20px;flex:none}.l2 .mini h3{font-size:22px;font-weight:800}
+.l2 .offers{grid-template-columns:repeat(2,1fr);gap:16px}.l2.s-swim .offers{grid-template-columns:repeat(3,1fr)}
+.l2 .offer{background:var(--c);color:#fff;border-radius:6px;padding:26px 26px 30px}
+.l2 .offer .g{width:92px;height:92px;margin-bottom:26px}.l2 .offer h3{font-size:27px;font-weight:800;line-height:1.08;margin-bottom:8px}
+.l2 .bib b{font-size:33px;letter-spacing:-1px}.l2 .bib{border:3px solid #12141a;border-radius:6px}
+.l2 .door{border-radius:6px}.l2 .door b{font-weight:800}
+.l2 .lake{margin-top:16px;gap:16px}.l2 .lake div{background:#dfeafe;padding:20px 24px;border-radius:6px}
+.l2 .con{max-width:none;padding:52px max(28px,calc((100% - 1104px)/2));margin-top:30px;background:#0b0d14;color:#fff}.l2.s-fitness .con{background:#c8162b}.l2.s-swim .con{background:#0a4fd0}
+.l2 .con h2{margin-bottom:10px}.l2 .con p{font-size:20px;margin-bottom:22px;max-width:56ch}
+
+.site footer span a{margin-left:14px;text-decoration:underline}
+.l2 .posts,.l2 .minis,.l2 .minis.m3{display:flex;flex-wrap:wrap;gap:16px}
+.l2 .post{flex:1 1 30%}.l2 .n8 .post:nth-child(1),.l2 .n8 .post:nth-child(2){flex-basis:45%}.l2 .mini{flex:1 1 30%}.l2 .minis.m2 .mini{flex-basis:45%}
+
+@media(max-width:760px){
+.site nav{padding:12px 18px;flex-wrap:wrap;gap:8px 16px}.site .links{gap:18px;font-size:15px;width:100%;flex:none}
+.site .sec,.site .con,.site .hero{padding:28px 18px}
+.site .hero{grid-template-columns:1fr;gap:22px}.site .hv{justify-content:center}
+.site .about{grid-template-columns:1fr;gap:18px}.site .about .face{width:140px;height:140px}
+.site .bibs,.site .doors,.site .lake{grid-template-columns:1fr;gap:12px}
+.site .facts{grid-template-columns:1fr;gap:12px}
+.l2 h1{font-size:44px;letter-spacing:-1px}.l2 h2{font-size:30px}.l2 .hero{padding:30px 18px}.l2 .hero p{font-size:18px;margin:12px 0 18px}
+.l2 .ring{width:220px;height:220px}.l2 .hv .face{width:220px;height:220px;border-width:8px}
+.l2 .posts{display:block}.l2 .post,.l2 .n6 .post:nth-child(6){height:auto;display:block;margin-bottom:12px}.l2 .minis,.l2 .minis.m3{grid-template-columns:1fr;gap:12px;margin-top:0}.l2 .n6 .p-max .shot,.l2 .n6 .p-max .shot img{height:270px}
+.l2 .mini .ic{width:68px;height:68px;border-radius:16px}.l2 .mini h3{font-size:19px}.l2 .mini p{font-size:15px}
+.l2 .con{padding:34px 18px}
+
+.l2 .mini{flex:1 1 100%}.site footer span{display:block;margin-top:8px}.site footer span a{margin:0 14px 0 0;display:inline-block;padding:6px 0}
+}
+
+/* Posters grow as they scroll in, fill the width mid-screen, and squeeze away at the top */
+.site{overflow:clip}
+.l2 .post,.l2 .mini{--small:.86;--lift:7%}
+@media(max-width:760px){
+.l2 .offers,.l2.s-swim .offers{grid-template-columns:1fr;gap:12px}
+.l2 .post,.l2 .n6 .post:nth-child(6){display:flex;height:min(78vh,620px);height:min(78svh,620px);min-height:540px;border-radius:22px;--small:.7;--lift:15%}
+.l2 .post .shot{height:330px}.l2 .post .sh-coachsplit{height:270px}.l2 .post .sh-watch{height:264px}
+.l2 .post .sh-max img,.l2 .post .sh-watchmesurf img,.l2 .post .sh-home img{height:330px}
+.l2 .mini{border-radius:16px;--small:.84;--lift:8%}
+}
+@keyframes bm-grow{from{transform:translateY(calc(var(--lift)*-1)) scale(var(--small));opacity:.45}to{transform:translateY(0) scale(1);opacity:1}}
+@keyframes bm-squeeze{from{transform:translateY(0) scale(1);opacity:1}to{transform:translateY(var(--lift)) scale(var(--small));opacity:.45}}
+@keyframes bm-rise{from{transform:translateY(34%)}to{transform:none}}
+@keyframes bm-pop{from{transform:scale(.55)}to{transform:none}}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+.l2 .post,.l2 .mini{view-timeline:--bm block;animation:bm-grow linear both,bm-squeeze linear forwards;animation-timeline:view();animation-range:cover 0% cover 40%,cover 62% cover 100%;animation-timing-function:cubic-bezier(.25,.6,.45,1),cubic-bezier(.55,0,.75,.4)}
+.l2 .mini{animation-range:cover 0% cover 24%,cover 80% cover 100%}
+.l2 .post .shot{animation:bm-rise ease-out both;animation-timeline:--bm;animation-range:cover 6% cover 44%}
+.l2 .post .ic{animation:bm-pop ease-out both;animation-timeline:--bm;animation-range:cover 4% cover 34%}
+}}
+</style></head><body>
+<div class="site l2 s-productions"><nav><a class="brand" href="#"><img src="img/logo-round.png" alt="">BobbMann Productions</a><span class="links"><a href="#apps">Apps</a><a href="#contact">Contact</a></span></nav><header class="hero"><div class="ht"><h1>BobbMann Productions</h1><p>Apps, watch tools and books I’ve made for coaches, athletes, surfers and kids.</p><a class="btn" href="#apps">See the apps</a></div><div class="hv"><img class="ring" src="img/logo-round.png" alt="BobbMann logo"></div></header><section class="sec apps" id="apps"><h2>Everything I’ve made</h2><div class="posts n8"><article class="post p-zonedin" data-app="zonedin" style="background:#b3202f;color:#fff"><div class="tx"><img class="ic" src="img/i-zonedin.png" alt="Zoned In icon"><h3>Zoned In</h3><p>Build a workout, train in your zones, stay in step with your coach.</p><a class="go" href="https://zonedin.app" target="_blank" rel="noopener">Open Zoned In</a></div><div class="shot sh-zonedin"><img src="img/s-zonedin.jpg" alt="Zoned In screen"></div></article><article class="post p-swimmeet" data-app="swimmeet" style="background:#0a4fd0;color:#fff"><div class="tx"><img class="ic" src="img/i-swimmeet.png" alt="Swim Meet Studio icon"><h3>Swim Meet Studio</h3><p>Run a whole swim meet from the phones on the pool deck.</p><a class="go" href="https://swimmeet.studio" target="_blank" rel="noopener">Open Swim Meet Studio</a></div><div class="shot sh-swimmeet"><img src="img/s-swimmeet.png" alt="Swim Meet Studio screen"></div></article><article class="post p-timeathon" data-app="timeathon" style="background:#f0b323;color:#1a1712"><div class="tx"><img class="ic" src="img/i-timeathon.png" alt="Timeathon icon"><h3>Timeathon</h3><p>Time a kids’ triathlon with one tap per split. Families watch live.</p><a class="go" href="https://timeathon.com" target="_blank" rel="noopener">Open Timeathon</a></div><div class="shot sh-timeathon"><img src="img/s-timeathon.png" alt="Timeathon screen"></div></article><article class="post p-coachsplit" data-app="coachsplit" style="background:#0a2036;color:#fff"><div class="tx"><img class="ic" src="img/i-coachsplit.png" alt="CoachSplit icon"><h3>CoachSplit</h3><p>Before and after video, side by side, with drills to fix it.</p><a class="go" href="https://coachsplit.live" target="_blank" rel="noopener">Open CoachSplit</a></div><div class="shot sh-coachsplit"><img src="img/s-coachsplit.png" alt="CoachSplit screen"></div></article><article class="post p-watchmesurf" data-app="watchmesurf" style="background:#0a86c9;color:#fff"><div class="tx"><img class="ic" src="img/i-watchmesurf.png" alt="WatchMeSurf icon"><h3>WatchMeSurf</h3><p>Films every ride on the city wave and cuts a clip for each surfer.</p><span class="go off">Private build</span></div><div class="shot sh-watchmesurf"><img src="img/s-wave.png" alt="WatchMeSurf screen"></div></article><article class="post p-max" data-app="max" style="background:#f47a1f;color:#1c0d00"><div class="tx"><img class="ic" src="img/i-max.png" alt="Max &amp; the Crew icon"><h3>Max &amp; the Crew</h3><p>Kids’ books and coloring books, out now on Amazon.</p><span class="go off">Out now</span></div><div class="shot sh-max"><img src="img/s-max.jpg" alt="Max &amp; the Crew screen"></div></article><article class="post p-home" data-app="home" style="background:#e4572e;color:#fff"><div class="tx"><img class="ic" src="img/i-home.png" alt="BobbMann Home icon"><h3>BobbMann Home</h3><p>My own Android home screen, starring my dog Riley.</p><span class="go off">Private build</span></div><div class="shot sh-home"><img src="img/riley.png" alt="BobbMann Home screen"></div></article><article class="post p-watch" data-app="watch" style="background:#16305e;color:#fff"><div class="tx"><img class="ic" src="img/i-watch.png" alt="Garmin watch apps icon"><h3>Garmin watch apps</h3><p>Workouts, surf tracking, pace clocks and music on the wrist.</p><span class="go off">Private build</span></div><div class="shot sh-watch"><img src="img/s-zwatch.jpg" alt="Garmin watch apps screen"></div></article></div><div class="minis m2"><article class="mini" data-app="slowfast" style="background:#f6e9df;color:#14182a"><img class="ic" src="img/i-slowfast.png" alt="Slow Fast icon"><div><h3>Slow Fast</h3><p>A guided fasting tracker.</p></div></article><article class="mini" data-app="clubwave" style="background:#0e2a3b;color:#fff"><img class="ic" src="img/i-clubwave.png" alt="Clubwave icon"><div><h3>Clubwave</h3><p>Scheduling and sign-ups for clubs.</p></div></article><article class="mini" data-app="vo2" style="background:#5b1fb8;color:#fff"><img class="ic" src="img/i-vo2.png" alt="VO2 Lab icon"><div><h3>VO2 Lab</h3><p>Turns raw VO2 max and lactate tests into clean reports.</p></div></article><article class="mini" data-app="tv" style="background:#0f3d66;color:#fff"><img class="ic" src="img/i-tv.png" alt="BobbMann TV Home icon"><div><h3>BobbMann TV Home</h3><p>My own home screen for the TV.</p></div></article><article class="mini" data-app="surfsort" style="background:#ff7a1a;color:#06223d"><img class="ic" src="img/i-surfsort.png" alt="SurfSort icon"><div><h3>SurfSort</h3><p>Cuts hours of 360 footage into follow clips.</p></div></article><article class="mini" data-app="swimsync" style="background:#0f1c2e;color:#fff"><img class="ic" src="img/i-swimsync.png" alt="Swim Sync icon"><div><h3>Swim Sync</h3><p>Matches your Garmin to the pace clock on the wall.</p></div></article><article class="mini" data-app="swimgen" style="background:#0f8a8a;color:#fff"><img class="ic" src="img/i-swimgen.png" alt="Swim Generator icon"><div><h3>Swim Generator</h3><p>Writes a swim workout around each swimmer.</p></div></article><article class="mini" data-app="hyrox" style="background:#f0b323;color:#1a1712"><img class="ic" src="img/i-hyrox.png" alt="HYROX 12-week base icon"><div><h3>HYROX 12-week base</h3><p>A 12-week plan to build your HYROX engine.</p></div></article><article class="mini" data-app="dq" style="background:#c8162b;color:#fff"><img class="ic" src="img/i-dq.png" alt="DQ rules guide icon"><div><h3>DQ rules guide</h3><p>Swimming disqualification rules, quick to find on deck.</p></div></article><article class="mini" data-app="standards" style="background:#0b7a4b;color:#fff"><img class="ic" src="img/i-standards.png" alt="Time standards checker icon"><div><h3>Time standards checker</h3><p>See which standards a swimmer has made.</p></div></article><article class="mini" data-app="gps" style="background:#e5dcc8;color:#1a1712"><img class="ic" src="img/i-gps.png" alt="Timeathon GPS icon"><div><h3>Timeathon GPS</h3><p>A demo that catches race splits by GPS.</p><a class="go" href="https://bobbmannpro.github.io/timeathon-gps-demo/" target="_blank" rel="noopener">Open Timeathon GPS</a></div></article><article class="mini" data-app="kai" style="background:#00897b;color:#fff"><img class="ic" src="img/i-kai.png" alt="Kai’s Surf Shack icon"><div><h3>Kai’s Surf Shack</h3><p>A mixed reality escape room test for Meta Quest 3.</p><a class="go" href="https://bobbmannpro.github.io/portal/" target="_blank" rel="noopener">Open Kai’s Surf Shack</a></div></article><article class="mini" data-app="nike" style="background:#26262c;color:#fff"><img class="ic" src="img/i-nike.png" alt="Nike-me generator icon"><div><h3>Nike-me generator</h3><p>Turns a football photo into a jersey silhouette.</p></div></article></div></section><section class="con" id="contact"><h2>Say hello</h2><p>Got an app idea or a question? Send me a note.</p><a class="btn" href="mailto:bobby@bobbmann.com">Email Bobby</a><a class="btn two" href="https://instagram.com/bobbmannfitness">@bobbmannfitness</a></section><footer>© 2026 Bobbmann Productions LLC <span><a href="https://bobbmann.com">BobbMann</a> <a href="https://bobbmannfitness.com">BobbMann Fitness</a> <a href="https://bobbmannswim.com">BobbMann Swim</a> <a href="apps/">App privacy and terms</a></span></footer></div>
+<script>
+// The same grow and squeeze for browsers that can't tie an animation to scrolling yet
+(function(){
+  if(CSS.supports('animation-timeline','view()')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const all=[...document.querySelectorAll('.l2 .post,.l2 .mini')],ease=t=>1-(1-t)*(1-t);let due=0;
+  const topOf=x=>{let y=0;for(;x;x=x.offsetParent)y+=x.offsetTop;return y};
+  function draw(){due=0;const vh=innerHeight,phone=innerWidth<=760;
+    for(const x of all){if(!x.offsetParent)continue;
+      const h=x.offsetHeight,c=(scrollY+vh-topOf(x))/(vh+h),post=x.classList.contains('post'),up=post?.4:.24,out=post?.62:.8;
+      const small=phone?(post?.7:.84):.86,g=ease(Math.min(1,Math.max(0,c/up))),q=Math.min(1,Math.max(0,(c-out)/(1-out)))**2;
+      const k=1-(1-small)*(c<.5?1-g:q),lift=(1-k)*50*(c<.5?-1:1);
+      x.style.transform=k>.999?'':`translateY(${lift.toFixed(2)}%) scale(${k.toFixed(4)})`;x.style.opacity=(1-.55*(c<.5?1-g:q)).toFixed(3);
+      if(post){const s=x.querySelector('.shot'),r=ease(Math.min(1,Math.max(0,(c-.06)/.38)));if(s)s.style.transform=r>.999?'':`translateY(${((1-r)*34).toFixed(1)}%)`}
+    }}
+  const ask=()=>{if(!due)due=requestAnimationFrame(draw)};
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);document.addEventListener('click',()=>setTimeout(ask,50));ask();
+})();
+
+</script></body></html>
